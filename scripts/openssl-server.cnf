@@ -1,0 +1,35 @@
+# Configuración OpenSSL para certificado del servidor
+
+[ req ]
+default_bits        = 2048
+default_md          = sha256
+default_keyfile     = server-key.pem
+prompt              = no
+encrypt_key         = no
+distinguished_name  = server_distinguished_name
+req_extensions      = v3_req
+
+[ server_distinguished_name ]
+C  = BR
+ST = Rio de Janeiro
+L  = Niteroi
+O  = Universidade Federal Fluminense
+OU = Servidor Chat Seguro - Projeto Seguranca em Redes
+CN = ${ENV::SERVER_NAME}
+emailAddress = servidor@seguranca-redes.uff.br
+
+[ v3_req ]
+# Extensiones para certificado de servidor
+basicConstraints       = CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectAltName         = @alt_names
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid, issuer
+
+[ alt_names ]
+# Nombres alternativos del servidor (SANs)
+DNS.1 = localhost
+DNS.2 = ${ENV::SERVER_NAME}
+IP.1  = 127.0.0.1
+IP.2  = ::1
