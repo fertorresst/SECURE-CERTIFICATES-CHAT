@@ -25,7 +25,7 @@ if (-not (Test-Path ..\ca\ca.key)) {
 Write-Host "[2/2] Generando certificado autofirmado de la CA..." -ForegroundColor Yellow
 & $opensslPath req -x509 -new -nodes -key ..\ca\ca.key `
     -sha256 -days 3650 -out ..\ca\ca.crt `
-    -subj "/C=BR/ST=Rio de Janeiro/L=Niteroi/O=Universidade Federal Fluminense/OU=CA Seguranca/CN=CA UFF"
+    -subj "/C=BR/ST=RJ/L=Niteroi/O=UFF/OU=SEGURIDAD EN REDES/CN=localhost"
 
 if (-not (Test-Path ..\ca\ca.crt)) {
     Write-Host "ERROR: No se pudo generar ca.crt" -ForegroundColor Red

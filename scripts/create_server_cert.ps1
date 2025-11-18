@@ -19,7 +19,7 @@ Write-Host "[1/3] Generando clave privada del servidor (2048 bits)..." -Foregrou
 
 Write-Host "[2/3] Generando CSR (Certificate Signing Request)..." -ForegroundColor Yellow
 & $opensslPath req -new -key ..\server\server.key -out ..\server\server.csr `
-    -subj "/C=BR/ST=Rio de Janeiro/L=Niteroi/O=UFF/OU=Chat Server/CN=localhost"
+    -subj "/C=BR/ST=RJ/L=Niteroi/O=UFF/OU=Chat Server/CN=localhost"
 
 Write-Host "[3/3] Firmando certificado con la CA..." -ForegroundColor Yellow
 & $opensslPath x509 -req -in ..\server\server.csr `

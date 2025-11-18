@@ -26,7 +26,7 @@ Write-Host "[2/3] Generando CSR..." -ForegroundColor Yellow
 & $opensslPath req -new `
     -key "$clientDir\$ClientName.key" `
     -out "$clientDir\$ClientName.csr" `
-    -subj "/C=BR/ST=Rio de Janeiro/L=Niteroi/O=UFF/OU=Chat Client/CN=$ClientName"
+    -subj "/C=BR/ST=RJ/L=Niteroi/O=UFF/OU=Chat Client/CN=$ClientName"
 
 Write-Host "[3/3] Firmando certificado con la CA..." -ForegroundColor Yellow
 & $opensslPath x509 -req `
