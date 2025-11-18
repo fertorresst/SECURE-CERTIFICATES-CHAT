@@ -17,10 +17,11 @@ fi
 echo "[2/2] Generando certificado autofirmado de la CA..."
 openssl req -x509 -new -nodes -key ../ca/ca.key \
   -sha256 -days 3650 -out ../ca/ca.crt \
-  -subj "/C=BR/ST=Rio de Janeiro/L=Niteroi/O=Universidade Federal Fluminense/OU=CA Projeto Seguranca/CN=CA UFF"
+  -subj "/C=BR/ST=RJ/L=Niteroi/O=UFF/OU=Seguranca/CN=localhost"
 
 if [ ! -f ../ca/ca.crt ]; then
     echo "ERROR: No se pudo generar ca.crt"
+    read -p "¿Estás seguro? (escribe 'SI' para confirmar): " CONFIRM
     exit 1
 fi
 
