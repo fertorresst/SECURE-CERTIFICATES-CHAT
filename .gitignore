@@ -1,7 +1,7 @@
 # Claves privadas - NUNCA deben ser commiteadas
-ca/private/
-server/private/
-client/private/
+ca/
+server/
+client/
 
 # Archivos temporales de certificados
 *.csr
